@@ -1,0 +1,4 @@
+{
+  "//": "Keeps the step-zero probe scripts in this folder CommonJS ( they use require ) now that the app package is \"type\": \"module\". Delete once the probes are retired.",
+  "type": "commonjs"
+}

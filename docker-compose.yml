@@ -1,0 +1,45 @@
+# Warmind dev database. LOCAL AND DEV ONLY.
+#
+# The password below is in version control on purpose: this container is
+# bound to 127.0.0.1 and holds nothing but demo data. Nothing in here is a
+# model for production, and this file must never be the one deployed.
+#
+#   bring up   db-up        ( docker compose up -d )
+#   destroy    db-down      ( docker compose down -v  — takes the volume too )
+#   diagnose   db-logs      ( docker compose logs --tail 100 db )
+#
+# The service MUST stay named `db`: db-logs names it literally.
+
+services:
+  db:
+    # Postgres 16 WITH PostGIS. sql/001_schema.sql opens with CREATE EXTENSION
+    # postgis and declares geometry columns; the plain postgres:16 image has no
+    # postgis.control and fails on line 16 ( found by TASK-5276, 08 Dec ).
+    # Same image deployment-guide.html names.
+    image: postgis/postgis:16-3.4
+    container_name: warmind-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: warmind_dev
+      POSTGRES_DB: warmind
+      # Deterministic collation, so an ORDER BY here matches an ORDER BY anywhere else.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      # Bound to loopback explicitly. Without the 127.0.0.1 prefix Docker
+      # Desktop publishes on all interfaces, which puts a password-known
+      # Postgres on the LAN.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - warmind_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # `db-up` returns as soon as the container is created, which is before
+      # Postgres accepts connections. This is what makes "up" mean "ready".
+      test: ["CMD-SHELL", "pg_isready -U postgres -d warmind"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  warmind_pgdata:

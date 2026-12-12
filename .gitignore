@@ -1,0 +1,17 @@
+# Secrets. A committed key stays in history even after it is deleted.
+.env
+.env.*
+!env.example
+
+# Dependencies and build output.
+node_modules/
+dist/
+
+# Fetched data. Raw API captures are reproducible and large; raw_fetch in the
+# database is the real store, and probe-out/ is a working scratch copy.
+probe-out/
+
+# Local noise.
+*.log
+.DS_Store
+Thumbs.db

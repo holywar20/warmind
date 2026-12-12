@@ -1,0 +1,33 @@
+{
+  "name": "warmind",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Warmind demo — local vertical slice on one source (OpenStates, MA).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "migrate": "tsx src/scripts/migrate.ts",
+    "ingest": "tsx src/scripts/ingest.ts",
+    "dev": "tsx watch src/server.ts",
+    "db": "tsx src/scripts/db.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "fastify": "^5.2.0",
+    "openid-client": "^6.1.7",
+    "postgres": "^3.4.5"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.10.0",
+    "jsdom": "^25.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}
